@@ -117,16 +117,23 @@ export async function recordReminderSent(chore: string): Promise<void> {
   await supabaseServer.from("chore_reminders").upsert({ chore, last_sent_at: new Date().toISOString() });
 }
 
-/** Whether at least REMINDER_INTERVAL_DAYS have passed since the last reminder for this chore (true if none was ever sent). */
-export async function isReminderDue(chore: string): Promise<boolean> {
+/**
+ * How long until another reminder can be sent under `key` (0 = now), given
+ * the minimum gap `intervalMs` since the last one recorded for that key.
+ */
+export async function reminderCooldownRemainingMs(key: string, intervalMs: number): Promise<number> {
   const { data } = await supabaseServer
     .from("chore_reminders")
     .select("last_sent_at")
-    .eq("chore", chore)
+    .eq("chore", key)
     .maybeSingle();
 
-  if (!data) return true;
+  if (!data) return 0;
+  const elapsed = Date.now() - new Date(data.last_sent_at).getTime();
+  return Math.max(0, intervalMs - elapsed);
+}
 
-  const daysSinceLastReminder = (Date.now() - new Date(data.last_sent_at).getTime()) / 86_400_000;
-  return daysSinceLastReminder >= REMINDER_INTERVAL_DAYS;
+/** Whether at least REMINDER_INTERVAL_DAYS have passed since the last reminder for this chore (true if none was ever sent). */
+export async function isReminderDue(chore: string): Promise<boolean> {
+  return (await reminderCooldownRemainingMs(chore, REMINDER_INTERVAL_DAYS * 86_400_000)) === 0;
 }

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Broom, History, Trash2, type LucideIcon } from "lucide-react";
 import { TurnCard } from "@/components/turn-card";
 import { LogChoreForm } from "@/components/log-chore-form";
+import { RemindButton } from "@/components/remind-button";
 import { ExpensesSection } from "@/components/expenses-section";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -161,17 +162,22 @@ export default function Home() {
               {config.sectionLabel}
             </h3>
             <TurnCard turn={turn} icon={config.icon} />
-            <LogChoreForm
-              key={chore}
-              roommates={roommates}
-              onLogged={load}
-              apiPath={config.apiPath}
-              triggerLabel={config.triggerLabel}
-              dialogTitle={config.dialogTitle}
-              dialogDescription={config.dialogDescription}
-              roommateQuestion={config.roommateQuestion}
-              successMessage={config.successMessage}
-            />
+            <div className="flex gap-2">
+              <div className="min-w-0 flex-1">
+                <LogChoreForm
+                  key={chore}
+                  roommates={roommates}
+                  onLogged={load}
+                  apiPath={config.apiPath}
+                  triggerLabel={config.triggerLabel}
+                  dialogTitle={config.dialogTitle}
+                  dialogDescription={config.dialogDescription}
+                  roommateQuestion={config.roommateQuestion}
+                  successMessage={config.successMessage}
+                />
+              </div>
+              <RemindButton chore={chore} roommateName={turn.roommate.name} />
+            </div>
           </section>
 
           <ExpensesSection roommates={roommates} />
