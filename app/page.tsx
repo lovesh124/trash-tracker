@@ -162,7 +162,7 @@ export default function Home() {
               {config.sectionLabel}
             </h3>
             <TurnCard turn={turn} icon={config.icon} />
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
               <div className="min-w-0 flex-1">
                 <LogChoreForm
                   key={chore}

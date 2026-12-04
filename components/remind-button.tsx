@@ -30,14 +30,13 @@ export function RemindButton({ chore, roommateName }: { chore: "trash" | "sweep"
   return (
     <Button
       type="button"
-      size="lg"
       variant="outline"
-      className="shrink-0"
+      className="h-9 shrink-0 gap-1.5 px-3"
       aria-label={`Send ${roommateName} a reminder email`}
       disabled={sending}
       onClick={handleRemind}
     >
-      {sending ? <Loader2 className="size-4 animate-spin" /> : <BellRing className="size-4" />}
+      {sending ? <Loader2 className="size-3.5 animate-spin" /> : <BellRing className="size-3.5" />}
       Remind
     </Button>
   );
